@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: yabbled
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /data/yabbled.db
+    disk:
+      name: yabbled-data
+      mountPath: /data
+      sizeGB: 1
